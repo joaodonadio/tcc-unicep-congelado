@@ -126,8 +126,15 @@ const FORMATO_DIA = new Intl.DateTimeFormat('en-CA', {
   day: '2-digit',
 });
 
-/** Dia civil de São Paulo em "AAAA-MM-DD" para o instante dado (padrão: agora). */
-export function hojeISO(agora = new Date()) {
+/** Data fixa da versão congelada (VITE_DATA_CONGELADA = "AAAA-MM-DD"); sem ela, vale o relógio. */
+const DATA_CONGELADA = /^\d{4}-\d{2}-\d{2}$/.test(import.meta.env?.VITE_DATA_CONGELADA ?? '')
+  ? import.meta.env.VITE_DATA_CONGELADA
+  : null;
+
+/** Dia civil de São Paulo em "AAAA-MM-DD" para o instante dado (padrão: agora, ou a data congelada). */
+export function hojeISO(agora) {
+  if (agora === undefined && DATA_CONGELADA) return DATA_CONGELADA;
+  agora = agora ?? new Date();
   const p = Object.fromEntries(FORMATO_DIA.formatToParts(agora).map(({ type, value }) => [type, value]));
   return `${p.year}-${p.month}-${p.day}`;
 }

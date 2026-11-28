@@ -1,4 +1,15 @@
-# Interface do TCC: análise de ações da B3
+# Interface do TCC: análise de ações da B3 (versão congelada)
+
+> **Versão congelada para a apresentação.** É o mesmo site de https://tcc-unicep.vercel.app, mas lê só os
+> arquivos de `public/dados/` (dados reais da API, de um único pregão) e não depende da API estar no ar.
+> O "hoje" do site fica fixo no dia seguinte ao pregão (`VITE_DATA_CONGELADA` em `.env.production`).
+>
+> Site congelado: https://tcc-unicep-congelado.vercel.app
+>
+> **Trocar por um dia mais novo** (com a API no ar): `npm run congelar -- --env "<arquivo com API_BASE_URL e API_KEY>"`.
+> O script baixa todos os pacotes (inclusive o Top 5 do modelo, o histórico de acertos e as séries de dólar,
+> Selic e Brent), confere cada um, troca `public/dados/` e acerta a data em `.env.production`. Depois:
+> testes, build e envio ao GitHub; a Vercel publica sozinha.
 
 Interface web do TCC **"Sistema Inteligente para Análise de Dados Financeiros e Investimentos"**. Mostra o que aconteceu no pregão das ações acompanhadas pelo projeto, quais dados acionaram cada regra e como cada conclusão foi montada. Os termos são explicados em linguagem simples ou técnica, conforme a escolha de quem lê.
 

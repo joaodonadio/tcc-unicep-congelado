@@ -30,6 +30,16 @@ function carregarPacote(pacote) {
   return cachePacotes.get(pacote);
 }
 
+/** Pacote que pode não existir em public/dados: ausente vira null, como um 404 da API. */
+async function pacoteOpcional(pacote) {
+  try {
+    return await carregarPacote(pacote);
+  } catch (erro) {
+    if (erro?.status === 404 || erro?.status === 503) return null;
+    throw erro;
+  }
+}
+
 function decodificarSegmentos(caminho) {
   const partes = caminho.replace(/^\/+/, '').split('/');
   try {
@@ -120,7 +130,8 @@ export async function pedirArquivos(caminho, { params = {} } = {}) {
       return { status: 'ok', fonte: 'arquivos' };
 
     case 'experimento':
-      // O pacote do experimento só existe depois de 5 anos de histórico.
+      // Versão congelada: lê experimento_top.json / experimento_historico.json quando foram salvos.
+      if (segundo === 'top' || segundo === 'historico') return pacoteOpcional(`experimento_${segundo}`);
       return null;
 
     case 'execucao':
