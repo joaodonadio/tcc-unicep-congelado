@@ -12,7 +12,7 @@ import {
 } from '../../lib/sobreDados.js';
 import { detalhesDaColeta } from '../../lib/sobreDados.js';
 import { TEXTOS } from '../../lib/textos.js';
-import execucaoJson from '../../../public/dados/execucao.json';
+import execucaoJson from '../fixtures/dados/execucao.json';
 
 const execucaoReal = execucaoJson.registros[0];
 

@@ -11,7 +11,7 @@ import { brl } from '../../lib/formato.js';
  */
 
 const lerRegistros = (arquivo) => {
-  const bruto = JSON.parse(readFileSync(path.join(process.cwd(), 'public', 'dados', arquivo), 'utf8'));
+  const bruto = JSON.parse(readFileSync(path.join(process.cwd(), 'src', 'test', 'fixtures', 'dados', arquivo), 'utf8'));
   return Array.isArray(bruto) ? bruto : bruto.registros;
 };
 

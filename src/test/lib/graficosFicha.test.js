@@ -9,7 +9,7 @@ import { acumuladoAlinhado, cortarJanela, JANELAS } from '../../lib/series.js';
 /** Funções puras dos gráficos da ficha: balanço em séries e setor alinhado às datas da ação. */
 
 const lerRegistros = (arquivo) =>
-  JSON.parse(readFileSync(path.join(process.cwd(), 'public', 'dados', arquivo), 'utf8')).registros;
+  JSON.parse(readFileSync(path.join(process.cwd(), 'src', 'test', 'fixtures', 'dados', arquivo), 'utf8')).registros;
 
 const trimestre = (data, extra = {}) => ({ ticker: 'TESTE3', data_fim_periodo: data, ...extra });
 

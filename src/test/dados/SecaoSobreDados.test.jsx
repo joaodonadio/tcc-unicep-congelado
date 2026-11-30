@@ -4,7 +4,7 @@ import SecaoSobreDados from '../../components/dados/SecaoSobreDados.jsx';
 import { renderizar } from '../apoio/renderizar.jsx';
 import { instalarFetchDados } from '../apoio/fetchDados.js';
 import { TEXTOS, porNivel } from '../../lib/textos.js';
-import execucaoJson from '../../../public/dados/execucao.json';
+import execucaoJson from '../fixtures/dados/execucao.json';
 
 const registro = execucaoJson.registros[0];
 const CHAVE_PREFERENCIAS = 'painel-b3:preferencias';

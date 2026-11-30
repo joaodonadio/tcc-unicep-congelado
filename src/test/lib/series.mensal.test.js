@@ -5,7 +5,7 @@ import { mesSeguinte, variacoesMensais } from '../../lib/series.js';
 
 const CAMPO = 'indice_retorno_total';
 const serie = (pares) => ({ datas: pares.map((p) => p[0]), valores: { [CAMPO]: pares.map((p) => p[1]) } });
-const ler = (arquivo) => JSON.parse(readFileSync(path.join(process.cwd(), 'public', 'dados', arquivo), 'utf8')).registros;
+const ler = (arquivo) => JSON.parse(readFileSync(path.join(process.cwd(), 'src', 'test', 'fixtures', 'dados', arquivo), 'utf8')).registros;
 
 describe('variacoesMensais', () => {
   it('último valor do mês sobre o último do mês anterior, menos 1; o primeiro mês só serve de base', () => {

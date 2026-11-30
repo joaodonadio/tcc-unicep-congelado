@@ -1,0 +1,70 @@
+# Congela o dia mais recente da API todo dia útil.
+# Se a API estiver fora do ar ou a execução do dia não terminar bem, nada muda: o site congelado
+# continua com o último dia bom. Quando há dado novo, os testes e o build rodam antes do envio,
+# e a Vercel publica sozinha a partir do commit.
+name: Congelar dados do dia
+
+on:
+  schedule:
+    - cron: '30 16 * * 1-5' # 13h30 de Brasília, depois da rodada tardia do processamento (12h)
+    - cron: '0 23 * * 1-5' # 20h de Brasília, segunda tentativa
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: congelar-dados
+  cancel-in-progress: false
+
+jobs:
+  congelar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Baixar o dia da API
+        id: baixar
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          API_KEY: ${{ secrets.API_KEY }}
+        run: |
+          set +e
+          node scripts/congelar-dados.mjs
+          codigo=$?
+          set -e
+          if [ "$codigo" -ne 0 ]; then
+            echo "A API não entregou um dia completo (código $codigo). Os dados atuais ficam como estão."
+            git checkout -- public/dados .env.production
+            echo "novo=nao" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --quiet -- public/dados .env.production; then
+            echo "Nenhum dado novo desde o último congelamento."
+            echo "novo=nao" >> "$GITHUB_OUTPUT"
+          else
+            echo "novo=sim" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Testes e build
+        if: steps.baixar.outputs.novo == 'sim'
+        run: |
+          npx vitest run
+          npx vite build
+
+      - name: Enviar o dia congelado
+        if: steps.baixar.outputs.novo == 'sim'
+        run: |
+          pregao=$(node -e "console.log(require('./public/dados/mercado_dia.json').registros[0].data_referencia)")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/dados .env.production
+          git commit -m "Dados congelados do pregão de ${pregao}"
+          git push

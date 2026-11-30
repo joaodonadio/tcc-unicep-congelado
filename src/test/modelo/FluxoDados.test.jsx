@@ -8,7 +8,7 @@ import { TEXTOS } from '../../lib/textos.js';
 import { renderizar } from '../apoio/renderizar.jsx';
 import { instalarFetchDados } from '../apoio/fetchDados.js';
 
-const execucao = JSON.parse(readFileSync('public/dados/execucao.json', 'utf8')).registros[0];
+const execucao = JSON.parse(readFileSync('src/test/fixtures/dados/execucao.json', 'utf8')).registros[0];
 const total = execucao.pacotes_enviados.reduce((a, p) => a + p.registros, 0);
 
 describe('FluxoDados', () => {

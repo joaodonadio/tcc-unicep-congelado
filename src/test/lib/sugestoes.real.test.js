@@ -45,7 +45,7 @@ const PROIBIDOS = new RegExp(
 );
 
 const lerRegistros = (arquivo) =>
-  JSON.parse(readFileSync(path.join(process.cwd(), 'public', 'dados', arquivo), 'utf8')).registros;
+  JSON.parse(readFileSync(path.join(process.cwd(), 'src', 'test', 'fixtures', 'dados', arquivo), 'utf8')).registros;
 
 const resumos = lerRegistros('resumo_acao.json');
 const noticias = lerRegistros('noticias_dia.json');

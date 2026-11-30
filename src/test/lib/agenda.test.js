@@ -162,7 +162,7 @@ describe('montarAgenda', () => {
 
   it('os dados reais de public/dados/proventos.json respeitam o limite e a data de hoje', () => {
     const registros = JSON.parse(
-      readFileSync(path.join(process.cwd(), 'public', 'dados', 'proventos.json'), 'utf8'),
+      readFileSync(path.join(process.cwd(), 'src', 'test', 'fixtures', 'dados', 'proventos.json'), 'utf8'),
     ).registros;
     const r = montarAgenda({ proventos: registros, acoes, hoje: '2026-10-22' });
     expect(r.proximos.length).toBeLessThanOrEqual(6);

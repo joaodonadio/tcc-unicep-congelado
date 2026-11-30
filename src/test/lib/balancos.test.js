@@ -6,7 +6,7 @@ import { LINHAS_BALANCO, montarBalancos } from '../../lib/balancos.js';
 import { brlCompacto } from '../../lib/formato.js';
 
 const lerRegistros = (arquivo) =>
-  JSON.parse(readFileSync(path.join(process.cwd(), 'public', 'dados', arquivo), 'utf8')).registros;
+  JSON.parse(readFileSync(path.join(process.cwd(), 'src', 'test', 'fixtures', 'dados', arquivo), 'utf8')).registros;
 
 const fundamentos = lerRegistros('fundamentos_trimestrais.json');
 const doPetr4 = fundamentos.filter((f) => f.ticker === 'PETR4');

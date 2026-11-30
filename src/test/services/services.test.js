@@ -8,10 +8,10 @@ import { extrairRegistros } from '../../services/contrato.js';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
-/** fetch falso: lê os arquivos de public/ como se fossem servidos pelo Vite. */
+/** fetch falso: lê a cópia fixa de src/test/fixtures/dados/ (pregão de 22/10/2026) como se o Vite servisse. */
 function fetchDeArquivos(url) {
   const relativo = String(url).replace(/^\/+/, '');
-  const arquivo = path.join(RAIZ, 'public', relativo);
+  const arquivo = path.join(RAIZ, 'src', 'test', 'fixtures', relativo);
   if (!existsSync(arquivo)) {
     return Promise.resolve({ ok: false, status: 404, json: async () => null });
   }

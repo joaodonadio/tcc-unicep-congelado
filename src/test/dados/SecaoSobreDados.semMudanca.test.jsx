@@ -4,7 +4,7 @@ import SecaoSobreDados from '../../components/dados/SecaoSobreDados.jsx';
 import { renderizar } from '../apoio/renderizar.jsx';
 import { instalarFetchDados } from '../apoio/fetchDados.js';
 import { TEXTOS, porNivel } from '../../lib/textos.js';
-import execucaoJson from '../../../public/dados/execucao.json';
+import execucaoJson from '../fixtures/dados/execucao.json';
 
 // Arquivo à parte: a fonte de arquivos guarda os pacotes em cache por arquivo de teste,
 // então a execução alterada aqui precisa chegar pelo fetch deste arquivo.

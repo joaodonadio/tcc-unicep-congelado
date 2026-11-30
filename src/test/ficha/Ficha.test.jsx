@@ -11,7 +11,7 @@ vi.mock('../../hooks/useDados.js', async () => {
   const { readFileSync } = await import('node:fs');
   const path = await import('node:path');
   const fundamentos = JSON.parse(
-    readFileSync(path.join(process.cwd(), 'public', 'dados', 'fundamentos_trimestrais.json'), 'utf8'),
+    readFileSync(path.join(process.cwd(), 'src', 'test', 'fixtures', 'dados', 'fundamentos_trimestrais.json'), 'utf8'),
   ).registros;
   const COM_RESUMO = ['PETR4', 'ASAI3'];
   return {

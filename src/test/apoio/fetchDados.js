@@ -3,13 +3,13 @@ import path from 'node:path';
 import { vi } from 'vitest';
 
 /**
- * Fetch de teste para o modo arquivos: serve os pacotes de public/dados/
+ * Fetch de teste para o modo arquivos: serve os pacotes de src/test/fixtures/dados/ (cópia fixa do pregão de 22/10/2026)
  * como a fonte arquivos os pede (`${BASE_URL}dados/<pacote>.json`).
  * Qualquer outra URL responde 503, como um proxy indisponível.
  */
 
 const PACOTE = /\/dados\/([\w-]+)\.json(?:[?#].*)?$/;
-const RAIZ_DADOS = path.resolve(process.cwd(), 'public', 'dados');
+const RAIZ_DADOS = path.resolve(process.cwd(), 'src', 'test', 'fixtures', 'dados');
 
 const resposta = (status, dados) => ({
   ok: status >= 200 && status < 300,

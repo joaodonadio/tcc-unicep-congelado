@@ -13,7 +13,7 @@ import {
 import { TEXTOS } from '../../lib/textos.js';
 
 const registros = JSON.parse(
-  readFileSync(path.join(process.cwd(), 'public', 'dados', 'resumo_acao.json'), 'utf8'),
+  readFileSync(path.join(process.cwd(), 'src', 'test', 'fixtures', 'dados', 'resumo_acao.json'), 'utf8'),
 ).registros;
 const R = registros.find((r) => r.ticker === 'PETR4');
 

@@ -77,6 +77,12 @@ for (const nome of ['acoes', 'resumo_acao', 'mercado_dia', 'noticias_dia']) {
 }
 const execucao = conferir('execucao', await pedir('execucao/ultima'));
 pacotes.execucao = { ...execucao, pacote: 'execucao' };
+// só congela um dia que terminou bem: execução parcial ou com falha mantém os dados anteriores
+const statusExecucao = execucao.registros.at(-1)?.status;
+if (statusExecucao !== 'ok' && !process.argv.includes('--aceitar-parcial')) {
+  console.error(`Execução do dia com status "${statusExecucao}": os dados atuais ficam como estão.`);
+  process.exit(2);
+}
 
 const top = await pedir('experimento/top', { opcional: true });
 const historico = await pedir('experimento/historico', { opcional: true });
@@ -112,12 +118,14 @@ for (const [nome, json] of Object.entries(pacotes)) {
 fs.rmSync(destino, { recursive: true, force: true });
 fs.renameSync(temp, destino);
 
-// "hoje" da versão congelada = dia seguinte ao pregão
+// "hoje" da versão congelada = dia da publicação (data da execução); sem ela, o dia seguinte ao pregão
 const pregao = pacotes.mercado_dia.registros[0]?.data_referencia;
-if (/^\d{4}-\d{2}-\d{2}$/.test(pregao ?? '')) {
+const ehData = (x) => /^\d{4}-\d{2}-\d{2}$/.test(x ?? '');
+if (ehData(pregao)) {
+  const publicado = pacotes.execucao.registros.at(-1)?.data_referencia;
   const d = new Date(`${pregao}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + 1);
-  const hoje = d.toISOString().slice(0, 10);
+  const hoje = ehData(publicado) && publicado > pregao ? publicado : d.toISOString().slice(0, 10);
   const arq = path.resolve('.env.production');
   const texto = fs.readFileSync(arq, 'utf8').replace(/^VITE_DATA_CONGELADA=.*$/m, `VITE_DATA_CONGELADA=${hoje}`);
   fs.writeFileSync(arq, texto);

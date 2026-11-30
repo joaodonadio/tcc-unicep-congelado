@@ -13,7 +13,7 @@ import { cortarJanela, JANELAS, rebase, serieInsuficiente } from '../../lib/seri
 const TIMEOUT = 30000;
 
 const lerRegistros = (arquivo) =>
-  JSON.parse(readFileSync(path.join(process.cwd(), 'public', 'dados', arquivo), 'utf8')).registros;
+  JSON.parse(readFileSync(path.join(process.cwd(), 'src', 'test', 'fixtures', 'dados', arquivo), 'utf8')).registros;
 
 const resumo = lerRegistros('resumo_acao.json');
 const series = lerRegistros('series_diarias.json');

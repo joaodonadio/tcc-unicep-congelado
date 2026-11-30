@@ -10,6 +10,11 @@
 > O script baixa todos os pacotes (inclusive o Top 5 do modelo, o histórico de acertos e as séries de dólar,
 > Selic e Brent), confere cada um, troca `public/dados/` e acerta a data em `.env.production`. Depois:
 > testes, build e envio ao GitHub; a Vercel publica sozinha.
+>
+> **Atualização diária automática** (`.github/workflows/congelar-dados.yml`): todo dia útil, às 13h30 e às 20h
+> de Brasília, o GitHub roda o mesmo script com a chave guardada nos segredos do repositório (`API_BASE_URL`,
+> `API_KEY`). Só troca os dados quando a API entrega um dia completo, com a execução do dia em "ok"; aí roda os
+> testes e o build e envia o commit, e a Vercel publica. Se a API cair, nada muda: o site fica com o último dia bom.
 
 Interface web do TCC **"Sistema Inteligente para Análise de Dados Financeiros e Investimentos"**. Mostra o que aconteceu no pregão das ações acompanhadas pelo projeto, quais dados acionaram cada regra e como cada conclusão foi montada. Os termos são explicados em linguagem simples ou técnica, conforme a escolha de quem lê.
 
